@@ -1,6 +1,12 @@
 # fell-in-love-with-a-lora — Pipeline Configuration
 # All tunable parameters in one place. Scripts read this as defaults
 # and accept argparse overrides for commonly tweaked values.
+#
+# Google Colab / Google Drive
+#   Paths under data/ and output/ automatically resolve to Drive on Colab:
+#     /content/drive/MyDrive/projects/fell-in-love-with-a-lora/
+#   Override with the DRIVE_ROOT environment variable if needed.
+#   keyframes.csv lives at the repo root (not data/) so it stays git-tracked.
 
 # Source video
 source:
@@ -16,7 +22,7 @@ frames:
 
 # Keyframe selection
 keyframes:
-  output_csv: "data/keyframes.csv"
+  output_csv: "keyframes.csv"       # at repo root — tracked in git, not routed to Drive
   cut_scores_csv: "data/cut_scores.csv"
   histogram_threshold: 0.4
   min_frames_between_cuts: 5
@@ -25,7 +31,7 @@ keyframes:
 # Depth map generation
 depth:
   model: "LiheYoung/depth-anything-large-hf"
-  input_csv: "data/keyframes.csv"
+  input_csv: "keyframes.csv"
   output_dir: "data/depth_maps"
 
 # SDXL + ControlNet generation

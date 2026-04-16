@@ -208,17 +208,17 @@ __marimo__/
 
 # === Project-specific ===
 
-# Data directories (large, local-only)
+# Data directories (large; on Colab these live in Google Drive, not the repo)
 data/source/
 data/frames/
 data/depth_maps/
 data/generated/
 data/interpolated/
 data/lora_training/
+data/cut_scores.csv
 output/
 
-# Keep keyframes.csv tracked (manual annotations)
-!data/keyframes.csv
+# keyframes.csv lives at the repo root (not data/) so it is always git-tracked
 
 # Video files
 *.mp4

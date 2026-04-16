@@ -9,12 +9,20 @@ SDXL Base 1.0 + ControlNet (Depth) + per-member LoRAs + RIFE/FILM interpolation 
 ## Directory Structure
 - `config/pipeline.yaml` — all tunable parameters (models, paths, thresholds, generation settings)
 - `src/utils/config.py` — loads pipeline.yaml, merges argparse overrides
-- `src/utils/paths.py` — project_root(), ensure_dir(), resolve_path()
+- `src/utils/paths.py` — project_root(), drive_root(), is_colab(), ensure_dir(), resolve_path()
 - `scripts/` — one CLI script per pipeline step, each reads config as defaults + argparse overrides
-- `notebooks/` — Colab-friendly notebooks
+- `notebooks/` — Colab notebooks; `colab_setup.ipynb` is the session entry point
 - `data/` — gitignored; frames, depth maps, generated images, training data
-- `data/keyframes.csv` — tracked in git (manual annotations)
+- `keyframes.csv` — at repo root, tracked in git (manual annotations)
 - `output/` — gitignored; final video and test outputs
+
+## Google Colab / Google Drive
+- Default compute: Google Colab; default storage: Google Drive
+- Drive root: `/content/drive/MyDrive/projects/fell-in-love-with-a-lora/`
+- `resolve_path("data/...")` and `resolve_path("output/...")` automatically point to Drive on Colab
+- Everything else (config/, src/, scripts/, keyframes.csv) stays in the cloned repo
+- Override Drive path with `DRIVE_ROOT` env var if needed
+- Entry point: open `notebooks/colab_setup.ipynb` in Colab at the start of each session
 
 ## Conventions
 - Scripts read `config/pipeline.yaml` as defaults, accept argparse overrides for key params
