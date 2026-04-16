@@ -36,8 +36,10 @@ def main():
 
     cmd = [
         "yt-dlp",
-        "-f", "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]",
+        # Prefer mp4+m4a; fall back to any format yt-dlp can merge to mp4.
+        "-f", "bestvideo[ext=mp4]+bestaudio[ext=m4a]/bestvideo+bestaudio/best",
         "--merge-output-format", "mp4",
+        "--no-playlist",
         "-o", str(output),
         args.url,
     ]
