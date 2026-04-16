@@ -2,13 +2,14 @@
 
 import argparse
 from pathlib import Path
+from typing import Optional
 
 import yaml
 
 from src.utils.paths import project_root
 
 
-def load_config(config_path: Path | None = None) -> dict:
+def load_config(config_path: Optional[Path] = None) -> dict:
     """Load pipeline.yaml from the project config/ directory."""
     if config_path is None:
         config_path = project_root() / "config" / "pipeline.yaml"

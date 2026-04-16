@@ -1,4 +1,13 @@
-"""Download the source music video using yt-dlp."""
+"""Download the source music video using yt-dlp.
+
+Local usage:
+    python scripts/download_source.py
+
+Google Colab + Google Drive usage:
+    python scripts/download_source.py --gdrive
+    # Mounts Drive automatically and saves to:
+    # /content/drive/MyDrive/fell-in-love-with-a-lora/data/source/source.mp4
+"""
 
 import argparse
 import shutil
@@ -12,6 +21,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.utils.config import load_config
 from src.utils.paths import ensure_dir, resolve_path
 
+GDRIVE_OUTPUT = "/content/drive/MyDrive/fell-in-love-with-a-lora/data/source/source.mp4"
+
+
+def mount_gdrive(mount_point: str = "/content/drive") -> None:
+    """Mount Google Drive. Only works inside Google Colab."""
+    try:
+        from google.colab import drive  # type: ignore
+        drive.mount(mount_point)
+    except ImportError:
+        print("Error: --gdrive requires Google Colab (google.colab not found).")
+        sys.exit(1)
+
 
 def main():
     config = load_config()
@@ -19,10 +40,19 @@ def main():
 
     parser = argparse.ArgumentParser(description="Download source video via yt-dlp")
     parser.add_argument("--url", default=sc["url"], help="YouTube URL")
-    parser.add_argument("--output", default=sc["output_path"], help="Output file path")
+    parser.add_argument("--output", default=sc["output_path"], help="Output file path (local)")
+    parser.add_argument(
+        "--gdrive",
+        action="store_true",
+        help="Mount Google Drive and save to MyDrive/fell-in-love-with-a-lora/...",
+    )
     args = parser.parse_args()
 
-    output = resolve_path(args.output)
+    if args.gdrive:
+        mount_gdrive()
+        output = Path(GDRIVE_OUTPUT)
+    else:
+        output = resolve_path(args.output)
 
     if output.exists():
         print(f"Already downloaded: {output} ({output.stat().st_size / 1e6:.1f} MB)")

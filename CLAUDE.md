@@ -26,7 +26,12 @@ SDXL Base 1.0 + ControlNet (Depth) + per-member LoRAs + RIFE/FILM interpolation 
 
 ## Common Commands
 ```
+# Local
 python scripts/download_source.py
+
+# Google Colab — mounts Drive, saves to MyDrive/fell-in-love-with-a-lora/data/source/source.mp4
+python scripts/download_source.py --gdrive
+
 python scripts/extract_frames.py
 python scripts/select_keyframes.py
 python scripts/generate_depth_maps.py
