@@ -1,0 +1,51 @@
+# fell-in-love-with-a-lora — Pipeline Configuration
+# All tunable parameters in one place. Scripts read this as defaults
+# and accept argparse overrides for commonly tweaked values.
+
+# Source video
+source:
+  url: "https://www.youtube.com/watch?v=fTH71AAxXmM"
+  output_path: "data/source/source.mp4"
+
+# Frame extraction
+frames:
+  output_dir: "data/frames"
+  format: "frame_%05d.png"
+  start_time: null        # optional trim start (seconds)
+  duration: 30            # seconds of video to extract
+
+# Keyframe selection
+keyframes:
+  output_csv: "data/keyframes.csv"
+  cut_scores_csv: "data/cut_scores.csv"
+  histogram_threshold: 0.4
+  min_frames_between_cuts: 5
+  target_count: 100
+
+# Depth map generation
+depth:
+  model: "LiheYoung/depth-anything-large-hf"
+  input_csv: "data/keyframes.csv"
+  output_dir: "data/depth_maps"
+
+# SDXL + ControlNet generation
+generation:
+  sdxl_model: "stabilityai/stable-diffusion-xl-base-1.0"
+  controlnet_model: "diffusers/controlnet-depth-sdxl-1.0"
+  controlnet_conditioning_scale: 0.6
+  num_inference_steps: 30
+  guidance_scale: 7.5
+  negative_prompt: "blurry, low quality, cartoon, lego, plastic, toy"
+  prompt_template: "photorealistic {subject}, {shot_type}, vivid colors, cinematic lighting, 8k"
+  output_dir: "data/generated"
+  seed: 42
+
+# Interpolation (Phase 4)
+interpolation:
+  method: "RIFE"
+  output_dir: "data/interpolated"
+
+# Final output (Phase 4)
+output:
+  dir: "output"
+  fps: 24

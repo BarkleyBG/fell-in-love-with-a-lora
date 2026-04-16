@@ -205,3 +205,28 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# === Project-specific ===
+
+# Data directories (large, local-only)
+data/source/
+data/frames/
+data/depth_maps/
+data/generated/
+data/interpolated/
+data/lora_training/
+output/
+
+# Keep keyframes.csv tracked (manual annotations)
+!data/keyframes.csv
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Model weights
+*.safetensors
+*.ckpt
+*.pt
